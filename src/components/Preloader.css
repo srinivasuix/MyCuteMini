@@ -1,0 +1,138 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.preloader--dissolving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--preloader-canvas);
+}
+
+.preloader__stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  overflow: hidden;
+}
+
+@keyframes preloader-clay-bloom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84) rotate(-3deg);
+  }
+  to {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+.preloader__clay-splash {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(76vw, 760px);
+  color: var(--blush);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: preloader-clay-bloom 540ms var(--ease-out) both;
+}
+
+.preloader__clay-splash svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.preloader__lockup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  transition: transform 420ms var(--ease-out);
+}
+
+.preloader--dissolving .preloader__lockup {
+  transform: scale(1.015);
+}
+
+@keyframes preloader-logo-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.preloader__logo {
+  width: min(78vw, 420px);
+  height: auto;
+  object-fit: contain;
+  animation: preloader-logo-arrive 360ms var(--ease-out) both;
+}
+
+.preloader__loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.preloader__progress {
+  width: min(62vw, 240px);
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--blush);
+  overflow: hidden;
+}
+
+.preloader__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.preloader__percent {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+}
+
+@media (min-width: 768px) {
+  .preloader__logo {
+    width: min(55vw, 680px);
+  }
+
+  .preloader__progress {
+    width: min(32vw, 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+}
