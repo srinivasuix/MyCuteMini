@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react';
 import './CustomCursor.css';
 
-const INTERACTIVE_SELECTOR =
-  'a, button, [role="button"], input, select, textarea, summary';
-
 export function CustomCursor() {
   const rootRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
@@ -72,6 +69,18 @@ export function CustomCursor() {
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
 
+      const target = e.target instanceof Element ? e.target : null;
+      const isDragZone = Boolean(target?.closest('[data-cursor="drag"]'));
+
+      if (!isDragZone) {
+        if (visible) {
+          visible = false;
+          stopLoop();
+          root.classList.remove('is-visible', 'is-drag', 'is-pressed');
+        }
+        return;
+      }
+
       tx = e.clientX;
       ty = e.clientY;
       paintDot();
@@ -81,17 +90,11 @@ export function CustomCursor() {
         cx = tx;
         cy = ty;
         paintRing();
-        root.classList.add('is-visible');
+        root.classList.add('is-visible', 'is-drag');
       } else {
+        root.classList.add('is-drag');
         wake();
       }
-
-      const target = e.target instanceof Element ? e.target : null;
-      const isDragZone = Boolean(target?.closest('[data-cursor="drag"]'));
-      const isInteractive =
-        !isDragZone && Boolean(target?.closest(INTERACTIVE_SELECTOR));
-      root.classList.toggle('is-drag', isDragZone);
-      root.classList.toggle('is-hovering', isInteractive);
     };
 
     const handlePointerDown = (e: PointerEvent) => {

@@ -18,7 +18,7 @@ interface HeroProps {
 // k=1 (d=0  active):        100% opacity, full scale, sharp
 // k=2 (d=1  adjacent):      ~35% opacity, ~82% scale, 2px blur
 // k=3..5 (d=2..4 receding): progressively dimmer, smaller, softer
-const KX = [0.88, 0.54, 0.28, 0.16, 0.09, 0.04];
+const KX = [0.84, 0.52, 0.30, 0.19, 0.12, 0.08];
 const KF = [0.91, 0.94, 0.88, 0.82, 0.77, 0.73];
 const KH = [0.76, 0.94, 0.77, 0.63, 0.51, 0.42];
 const KB = [2.6, 0, 2.0, 3.5, 5.0, 6.5];
@@ -321,7 +321,7 @@ export function Hero({
   const activeItem = HERO_EXHIBITS[activeIndex];
 
   return (
-    <section className="hero-exhibition room-snap" aria-labelledby="hero-heading">
+    <section className="hero-exhibition" aria-labelledby="hero-heading">
       <div className="hero-exhibition__inner">
         {/* Left panel — Stationary Brand Messaging */}
         <div className="hero-story hero-animate">
@@ -346,6 +346,7 @@ export function Hero({
           <div
             ref={stageRef}
             className="hero-stage"
+            data-cursor="drag"
             role="region"
             aria-roledescription="carousel"
             aria-label="Miniature figurine exhibition. Drag, swipe, or use left and right arrow keys to browse."
@@ -434,10 +435,6 @@ export function Hero({
               <div className="hero-specs__row">
                 <dt>Characters</dt>
                 <dd>{activeItem.characters}</dd>
-              </div>
-              <div className="hero-specs__row">
-                <dt>Craft</dt>
-                <dd>{activeItem.craftsmanship}</dd>
               </div>
               <div className="hero-specs__row">
                 <dt>Material</dt>

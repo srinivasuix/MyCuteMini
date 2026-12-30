@@ -1,17 +1,23 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Collection } from './components/Collection';
-import { ProductDialog } from './components/ProductDialog';
+import { Transformation } from './components/Transformation';
 import { Process } from './components/Process';
 import { SocialGallery } from './components/SocialGallery';
 import { StudioStory } from './components/StudioStory';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
-import { CommissionModal } from './components/CommissionModal';
 import { PRODUCTS, type ProductCategory, type ProductCategoryId } from './data/products';
+
+const ProductDialog = lazy(() =>
+  import('./components/ProductDialog').then((m) => ({ default: m.ProductDialog }))
+);
+const CommissionModal = lazy(() =>
+  import('./components/CommissionModal').then((m) => ({ default: m.CommissionModal }))
+);
 
 export default function App() {
   const [preloaderActive, setPreloaderActive] = useState(true);
@@ -68,9 +74,15 @@ export default function App() {
     });
 
     window.addEventListener('scroll', revealVisibleSections, { passive: true });
+    // Failsafe so no content remains hidden if scroll/observer is delayed
+    const failsafeTimer = window.setTimeout(() => {
+      sections.forEach((sec) => sec.classList.add('is-visible'));
+    }, 1400);
+
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', revealVisibleSections);
+      window.clearTimeout(failsafeTimer);
     };
   }, []);
 
@@ -145,6 +157,9 @@ export default function App() {
           onViewProductDetails={handleViewProductDetails}
         />
         <Collection onOpenProduct={handleOpenProduct} />
+        <Transformation
+          onCreateMini={(trigger) => handleOpenCommission(undefined, trigger)}
+        />
         <Process
           onCreateMini={(trigger) => handleOpenCommission(undefined, trigger)}
         />
@@ -155,20 +170,24 @@ export default function App() {
 
       <Footer onOpenCommission={() => handleOpenCommission()} />
 
-      <ProductDialog
-        product={activeProduct}
-        onClose={handleCloseDialog}
-        onSelectCategory={(product) => handleOpenCommission(product.id)}
-      />
+      <Suspense fallback={null}>
+        {activeProduct && (
+          <ProductDialog
+            product={activeProduct}
+            onClose={handleCloseDialog}
+            onSelectCategory={(product) => handleOpenCommission(product.id)}
+          />
+        )}
 
-      {commissionOpen && (
-        <CommissionModal
-          isOpen={commissionOpen}
-          selectedCategoryId={selectedCategoryId}
-          onCategoryChange={setSelectedCategoryId}
-          onClose={handleCloseCommission}
-        />
-      )}
+        {commissionOpen && (
+          <CommissionModal
+            isOpen={commissionOpen}
+            selectedCategoryId={selectedCategoryId}
+            onCategoryChange={setSelectedCategoryId}
+            onClose={handleCloseCommission}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

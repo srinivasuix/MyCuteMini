@@ -1,3 +1,6 @@
+/* Hallmark · v2.0.0 · shape: editorial · theme: warm-atelier · genre: editorial · signature: perspective-cutout-showroom · footer: 4-col-editorial-wordmark */
+/* critique: Asset frame placeholders & responsive framing tokens. */
+
 .asset-frame {
   margin: 0;
   width: 100%;
@@ -32,15 +35,15 @@
 }
 
 .asset-frame__placeholder--hero {
-  background: linear-gradient(155deg, #fdf3ef 0%, #f5dfd9 100%);
+  background: linear-gradient(155deg, var(--af-hero-start) 0%, var(--af-hero-end) 100%);
 }
 
 .asset-frame__placeholder--reference-photo {
-  background: linear-gradient(165deg, #f8f2ee 0%, #ebe0da 100%);
+  background: linear-gradient(165deg, var(--af-ref-start) 0%, var(--af-ref-end) 100%);
 }
 
 .asset-frame__placeholder--sculpt-finish {
-  background: linear-gradient(165deg, #fdf1ed 0%, #f4dbd6 100%);
+  background: linear-gradient(165deg, var(--af-sc-start) 0%, var(--af-sc-end) 100%);
 }
 
 .asset-frame__motif {
@@ -57,25 +60,25 @@
   width: 48px;
   height: 64px;
   border-radius: 24px 24px 12px 12px;
-  border: 1.5px solid rgba(109, 88, 97, 0.28);
-  background-color: rgba(255, 255, 255, 0.45);
+  border: 1.5px solid var(--placeholder-line);
+  background-color: var(--placeholder-fill);
 }
 
 .asset-frame__pedestal {
   order: 2;
   width: 72px;
   height: 12px;
-  margin-top: 6px;
+  margin-top: var(--space-2);
   border-radius: 999px;
-  background-color: rgba(179, 25, 87, 0.14);
+  background-color: var(--placeholder-pedestal);
 }
 
 .asset-frame__meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   padding-top: var(--space-3);
-  border-top: 1px solid rgba(229, 213, 210, 0.8);
+  border-top: 1px solid var(--placeholder-rule);
 }
 
 .asset-frame__badge {
@@ -83,7 +86,7 @@
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--accent-deep);
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: var(--placeholder-badge-bg);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
 }

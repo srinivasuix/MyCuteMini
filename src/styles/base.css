@@ -1,3 +1,6 @@
+/* Hallmark · v2.0.0 · shape: editorial · theme: warm-atelier · genre: editorial · signature: perspective-cutout-showroom · footer: 4-col-editorial-wordmark */
+/* critique: Warm ivory & deep plum-black bespoke miniature atelier; zero invented claims, zero card bloat. */
+
 *,
 *::before,
 *::after {
@@ -283,7 +286,7 @@ button {
 
 .js-enhanced .reveal-section:not(.is-visible) {
   opacity: 0;
-  transform: translateY(36px) scale(0.97);
+  transform: translateY(20px);
 }
 
 .js-enhanced .reveal-section .section-intro,
@@ -372,9 +375,9 @@ button {
   }
 }
 
-.site-shell--preloading .site-header,
-.site-shell--preloading .hero-animate,
-.site-shell--preloading .hero-animate--delayed {
+.js-enhanced .site-shell--preloading .site-header,
+.js-enhanced .site-shell--preloading .hero-animate,
+.js-enhanced .site-shell--preloading .hero-animate--delayed {
   opacity: 0;
 }
 
@@ -395,7 +398,10 @@ button {
     scroll-behavior: auto;
   }
 
-  *,
+  /* Hallmark · v2.0.0 · shape: editorial · theme: warm-atelier · genre: editorial · signature: perspective-cutout-showroom · footer: 4-col-editorial-wordmark */
+/* critique: Warm ivory & deep plum-black bespoke miniature atelier; zero invented claims, zero card bloat. */
+
+*,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

@@ -86,8 +86,8 @@
   position: static;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 0;
+  gap: var(--space-2);
+  padding: 4px 0;
   border: 0;
   background: transparent;
   color: var(--accent);
@@ -119,94 +119,33 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .collection-card:hover .collection-card__media img {
-    transform: scale(1.025);
-  }
-
-  .collection-card:hover .collection-card__arrow,
-  .collection-pet-row:hover .collection-card__arrow {
+  .collection-card:hover .collection-card__arrow {
     transform: translateX(4px);
   }
 }
 
-.collection-pet-row {
-  position: relative;
-  margin-top: var(--space-8);
-  padding: var(--space-6) 0;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  align-items: flex-start;
-  cursor: pointer;
-}
-
-.collection-pet-row:has(.collection-pet-row__link:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: var(--radius-sm);
-}
-
-.collection-pet-row__info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.collection-pet-row__title-line {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.collection-pet-row__title-line h3 {
-  font-size: var(--text-h3);
-  color: var(--ink);
-}
-
-.collection-pet-row__desc {
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
 .collection-note {
+  margin-top: var(--space-8);
   padding-top: var(--space-4);
   border-top: 1px solid var(--line);
   font-size: var(--text-sm);
   color: var(--muted);
 }
 
-/* Two-column editorial grid on tablet and desktop */
 @media (min-width: 640px) {
   .collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-12) var(--space-8);
   }
 
-  /* Balance an odd 5th card (Pet Figurines) as a full-width editorial feature */
   .collection-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: var(--space-8);
     align-items: center;
-    padding-top: var(--space-4);
+    padding-top: var(--space-6);
     border-top: 1px solid var(--line);
-  }
-
-  .collection-card:last-child:nth-child(odd) .collection-card__body {
-    gap: var(--space-2);
-  }
-
-  .collection-pet-row {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .collection-pet-row__link {
-    align-self: center;
   }
 }
 
@@ -217,8 +156,7 @@
   }
 
   .collection-card:hover .collection-card__media img,
-  .collection-card:hover .collection-card__arrow,
-  .collection-pet-row:hover .collection-card__arrow {
+  .collection-card:hover .collection-card__arrow {
     transform: none;
   }
 }

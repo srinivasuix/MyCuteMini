@@ -36,22 +36,22 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     stepNumber: 1,
     title: 'Choose your mini',
-    description: 'Pick a style for your special occasion.',
+    description: 'Find the perfect style for your special occasion.',
   },
   {
     stepNumber: 2,
     title: 'Share your photos',
-    description: 'Send clear reference photographs.',
+    description: 'Provide clear photographs for reference.',
   },
   {
     stepNumber: 3,
     title: 'Make it personal',
-    description: 'Confirm the details, pricing and timeline.',
+    description: 'Confirm your customisation, price and timeline.',
   },
   {
     stepNumber: 4,
-    title: 'Made by hand',
-    description: 'Your miniature is crafted and prepared for delivery.',
+    title: 'Handcrafted for you',
+    description: 'Your miniature is carefully crafted and prepared for delivery.',
   },
 ];
 
@@ -88,53 +88,53 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'cost',
-    question: 'What does a miniature cost?',
+    question: 'What does it cost?',
     answer:
-      'Prices start at ₹8,500 for Single Mini and Bobbleheads, and vary by style, size and custom details. The studio confirms your final quote before you order.',
+      'From ₹8,500 for Single Mini and Bobbleheads; final quote confirmed before ordering.',
   },
   {
     id: 'timeline',
     question: 'How long does it take?',
     answer:
-      'Published delivery guidance is 6–10 weeks depending on the production queue. Please confirm your required date with the studio before ordering.',
+      'Estimated 6 to 10 weeks depending on queue; confirm your date before ordering.',
   },
   {
     id: 'photos',
-    question: 'What photos should I share?',
+    question: 'What photos work best?',
     answer:
-      'Clear, well-lit photos where facial features are easy to see. Separate photos for outfits, poses or accessories are also helpful.',
+      'Clear, well-lit face photos, plus outfit or pose references.',
   },
   {
     id: 'customise',
-    question: 'Can I customise the pose or outfit?',
+    question: 'Can I customise the pose?',
     answer:
-      'Yes. You can share photo references for outfits, poses and accessories, subject to practical feasibility.',
+      'Yes, share reference photos for outfits, poses and accessories.',
   },
   {
     id: 'approval',
-    question: 'Will I approve the sculpture first?',
+    question: 'Do I approve the sculpt?',
     answer:
-      'Head-sculpt approvals are available for applicable premium orders. Confirm what is included with your chosen commission before ordering.',
+      'Head-sculpt approvals apply to eligible premium orders.',
   },
   {
     id: 'international',
-    question: 'Do you ship internationally?',
+    question: 'Do you ship worldwide?',
     answer:
-      'Yes, international shipping is available. Final shipping charges, timelines and any destination duties are confirmed before ordering.',
+      'Yes; shipping fees, timelines and duties are confirmed before ordering.',
   },
   {
     id: 'returns',
-    question: 'Can I return or cancel an order?',
+    question: 'Can I return or cancel?',
     answer:
-      'Because every miniature is made to order, returns and cancellations are limited. Please review the official shipping policy before purchasing.',
-    linkLabel: 'Read official shipping policy',
+      'Made-to-order pieces have limited returns and cancellations.',
+    linkLabel: 'Official shipping policy',
     linkUrl: 'https://mycutemini.com/policies/shipping-policy',
   },
   {
     id: 'different',
-    question: 'Can you make something custom or in bulk?',
+    question: 'Custom or bulk orders?',
     answer:
-      'Yes. For unusual specifications or bulk orders, reach out to the studio via WhatsApp or email.',
+      'Yes, message the studio on WhatsApp or email.',
   },
 ];
 

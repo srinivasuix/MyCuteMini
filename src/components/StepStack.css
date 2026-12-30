@@ -1,0 +1,115 @@
+.step-stack {
+  position: relative;
+  background-color: var(--blush-soft);
+}
+
+.step-stack__sticky {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+}
+
+.step-stack__marquee-wrap {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.step-stack__marquee-band {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--line);
+}
+
+.step-stack__marquee-unit {
+  display: flex;
+  align-items: center;
+}
+
+.step-stack__marquee-dot {
+  display: inline-block;
+  margin-inline: 0.35em;
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 50%;
+  background-color: var(--tint);
+}
+
+.step-stack__deck {
+  pointer-events: none;
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 5;
+}
+
+.step-stack__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.step-stack__curled {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.step-stack__flat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px var(--shadow-contact-strong);
+}
+
+.step-stack__strip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.step-stack__strip-slice {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.step-stack__face-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.step-stack__shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, transparent 35%, var(--step-stack-shade));
+  opacity: var(--sh, 0);
+}
+
+.step-stack__dim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  opacity: var(--dim, 0);
+}

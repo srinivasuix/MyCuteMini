@@ -1,162 +1,98 @@
+.process-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
 .process-intro {
-  margin-bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
 }
 
 .process-subtitle {
-  margin-top: var(--space-2);
+  max-width: 34ch;
   font-size: var(--text-body-lg);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.process-cta {
+  margin-top: var(--space-2);
+}
+
+.process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.process-step:first-child {
+  padding-top: 0;
+}
+
+.process-step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.process-step__num {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.process-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.process-step__title {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.process-step__desc {
+  font-size: var(--text-sm);
   color: var(--muted);
   line-height: 1.6;
 }
 
-.process-timeline-wrap {
-  position: relative;
-}
-
-.process-timeline__line {
-  display: none;
-}
-
-.process-timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-  position: relative;
-}
-
-.process-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 46px 1fr;
-  gap: var(--space-4);
-  align-items: start;
-}
-
-.process-step__rail {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  z-index: 1;
-}
-
 .process-step__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--blush);
   color: var(--accent);
-  border: 1px solid var(--line);
-  flex-shrink: 0;
+  padding-top: 2px;
 }
 
-.process-step__body {
-  padding-top: var(--space-1);
+.js-enhanced #process.reveal-section:not(.is-visible) .process-step {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
-.process-step__num {
-  display: block;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: var(--space-2);
+.js-enhanced #process.reveal-section.is-visible .process-step {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 420ms var(--ease-out) var(--step-delay, 0ms),
+    transform 420ms var(--ease-out) var(--step-delay, 0ms);
 }
 
-.process-step__title {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: var(--space-2);
-  color: var(--ink);
-}
-
-.process-step__desc {
-  font-size: 0.9375rem;
-  color: var(--muted);
-  line-height: 1.65;
-  max-width: 30ch;
-}
-
-/* Mobile vertical connecting line */
-@media (max-width: 959px) {
-  .process-step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 46px;
-    bottom: calc(-1 * var(--space-8));
-    left: 22.5px;
-    width: 1px;
-    background: var(--line);
-    pointer-events: none;
-  }
-}
-
-/* Desktop horizontal timeline */
-@media (min-width: 960px) {
-  .process-timeline__line {
-    display: block;
-    position: absolute;
-    top: 23px;
-    left: 23px;
-    width: calc(75% + var(--space-8) * 0.25);
-    height: 1px;
-    background: var(--line);
-    transform-origin: left center;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .js-enhanced #process.reveal-section:not(.is-visible) .process-timeline__line {
-    transform: scaleX(0);
-  }
-
-  .js-enhanced #process.reveal-section.is-visible .process-timeline__line {
-    transform: scaleX(1);
-    transition: transform 640ms var(--ease-out);
-  }
-
-  .process-timeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-8);
-    align-items: start;
-  }
-
-  .process-step {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    align-content: start;
-  }
-
-  .process-step__rail {
-    justify-content: flex-start;
-  }
-
-  .process-step__body {
-    padding-top: 0;
-  }
-
-  .js-enhanced #process.reveal-section:not(.is-visible) .process-step {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  .js-enhanced #process.reveal-section.is-visible .process-step {
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-      opacity 480ms var(--ease-out) var(--step-delay, 0ms),
-      transform 480ms var(--ease-out) var(--step-delay, 0ms);
-  }
-}
-
-/* Refined informational row */
-.process-info-row {
+.process-delivery {
   margin-top: var(--space-12);
   padding-top: var(--space-6);
   border-top: 1px solid var(--line);
@@ -165,45 +101,45 @@
   gap: var(--space-3);
 }
 
-.process-info-row__icon {
+.process-delivery__icon {
   color: var(--accent);
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: var(--space-1);
 }
 
-.process-info-row__content {
+.process-delivery__content {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
-.process-info-row__text {
-  font-size: 0.9375rem;
-  color: var(--muted);
-  line-height: 1.65;
-  max-width: 78ch;
-}
-
-.process-info-row__text strong {
-  color: var(--ink);
+.process-delivery__headline {
+  font-size: var(--text-body);
   font-weight: 600;
+  color: var(--ink);
 }
 
-.process-info-row__link {
+.process-delivery__copy {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.process-delivery__link {
   align-self: flex-start;
+  gap: 4px;
 }
 
-.process-cta-wrap {
-  margin-top: var(--space-8);
+/* 38:62 two-column composition on desktop */
+@media (min-width: 960px) {
+  .process-layout {
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+    gap: var(--space-12);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js-enhanced #process.reveal-section:not(.is-visible) .process-timeline__line,
-  .js-enhanced #process.reveal-section.is-visible .process-timeline__line {
-    transform: scaleX(1);
-    transition: none;
-  }
-
   .js-enhanced #process.reveal-section:not(.is-visible) .process-step,
   .js-enhanced #process.reveal-section.is-visible .process-step {
     opacity: 1;

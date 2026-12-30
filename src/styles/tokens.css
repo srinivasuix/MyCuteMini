@@ -1,4 +1,4 @@
-/* hallmark: v2.0.0 · shape: editorial · theme: warm-atelier · genre: editorial · signature: perspective-cutout-showroom */
+/* Hallmark · v2.0.0 · shape: editorial · theme: warm-atelier · genre: editorial · signature: perspective-cutout-showroom · footer: 4-col-editorial-wordmark */
 /* critique: Warm ivory & deep plum-black bespoke miniature atelier; zero invented claims, zero card bloat. */
 
 :root {
@@ -33,6 +33,20 @@
   --placeholder-pedestal: rgba(179, 25, 87, 0.14);
   --placeholder-rule: rgba(229, 213, 210, 0.8);
   --placeholder-badge-bg: rgba(255, 255, 255, 0.78);
+  --footer-burgundy: #651C40;
+  --footer-burgundy-hover: #8C3157;
+  --footer-ivory: #FAF6EF;
+  --footer-ink: #262124;
+  --footer-divider: rgba(101, 28, 64, 0.11);
+  --footer-top-border: rgba(101, 28, 64, 0.22);
+  --footer-wordmark-mid: rgba(101, 28, 64, 0.34);
+  --step-stack-shade: rgba(41, 35, 43, 0.72);
+  --af-hero-start: #fdf3ef;
+  --af-hero-end: #f5dfd9;
+  --af-ref-start: #f8f2ee;
+  --af-ref-end: #ebe0da;
+  --af-sc-start: #fdf1ed;
+  --af-sc-end: #f4dbd6;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;

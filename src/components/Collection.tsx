@@ -16,9 +16,6 @@ export function Collection({ onOpenProduct }: CollectionProps) {
   const visualProducts = PRODUCTS.filter(
     (p) => ASSET_MANIFEST[p.assetId]?.status === 'approved'
   );
-  const consultProduct = PRODUCTS.find(
-    (p) => ASSET_MANIFEST[p.assetId]?.status !== 'approved'
-  );
 
   return (
     <section
@@ -40,7 +37,7 @@ export function Collection({ onOpenProduct }: CollectionProps) {
             return (
               <article key={product.id} className="collection-card">
                 <div className="collection-card__media">
-                  <AssetFrame asset={asset} />
+                  <AssetFrame asset={asset} priority="hero" />
                 </div>
 
                 <div className="collection-card__body">
@@ -77,36 +74,6 @@ export function Collection({ onOpenProduct }: CollectionProps) {
             );
           })}
         </div>
-
-        {consultProduct && (
-          <article className="collection-pet-row">
-            <div className="collection-pet-row__info">
-              <div className="collection-pet-row__title-line">
-                <h3>{consultProduct.name}</h3>
-                <span className="collection-card__price tabular-nums">
-                  From {formatInr(consultProduct.startingPriceInr)}
-                </span>
-              </div>
-              <p className="collection-pet-row__desc">
-                {consultProduct.tagline} ({consultProduct.sizeOrCountSummary})
-              </p>
-            </div>
-            <button
-              type="button"
-              className="collection-card__link collection-pet-row__link"
-              onClick={(e) => onOpenProduct(consultProduct, e.currentTarget)}
-              aria-label={`Explore ${consultProduct.name}`}
-            >
-              <span>View details</span>
-              <ArrowRight
-                size={15}
-                strokeWidth={1.5}
-                className="collection-card__arrow"
-                aria-hidden="true"
-              />
-            </button>
-          </article>
-        )}
 
         <p className="collection-note">
           Starting price; final quote depends on the configuration and

@@ -1,87 +1,14 @@
-import { useEffect, useRef } from 'react';
-import { ExternalLink, MessageCircle } from 'lucide-react';
-import { FAQ_ITEMS, STUDIO_INFO, type FaqItem } from '../data/siteContent';
+import { useState } from 'react';
+import { ExternalLink, MessageCircle, Minus, Plus } from 'lucide-react';
+import { FAQ_ITEMS, STUDIO_INFO } from '../data/siteContent';
 import './FAQ.css';
 
-const FAQ_CATEGORIES: Record<string, string> = {
-  cost: 'Pricing // Starting Rates',
-  timeline: 'Timeline // Handcrafted',
-  photos: 'Photos // Reference Guide',
-  customise: 'Details // Pose & Attire',
-  approval: 'Approvals // Head Sculpt',
-  international: 'Shipping // Worldwide',
-  returns: 'Policies // Made to Order',
-  different: 'Bespoke // Bulk & Custom',
-};
-
-function FaqCard({
-  item,
-  index,
-  isDuplicate = false,
-}: {
-  item: FaqItem;
-  index: number;
-  isDuplicate?: boolean;
-}) {
-  const num = String(index + 1).padStart(2, '0');
-  const category = FAQ_CATEGORIES[item.id] ?? 'Studio // FAQ';
-
-  return (
-    <article
-      className="faq-marquee__card"
-      aria-hidden={isDuplicate ? 'true' : undefined}
-    >
-      <div className="faq-marquee__meta">
-        <span className="faq-marquee__dot" aria-hidden="true" />
-        <span className="faq-marquee__label tabular-nums">
-          {num} · {category}
-        </span>
-      </div>
-
-      <h3 className="faq-marquee__question">{item.question}</h3>
-      <p className="faq-marquee__answer">{item.answer}</p>
-
-      {item.linkUrl && item.linkLabel && (
-        <a
-          href={item.linkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={isDuplicate ? -1 : undefined}
-          className="text-link faq-marquee__link"
-        >
-          {item.linkLabel}
-          <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
-          <span className="sr-only">(opens in new tab)</span>
-        </a>
-      )}
-    </article>
-  );
-}
-
 export function FAQ() {
-  const topRow = FAQ_ITEMS.slice(0, 4);
-  const bottomRow = FAQ_ITEMS.slice(4);
-  const topViewportRef = useRef<HTMLDivElement>(null);
-  const bottomViewportRef = useRef<HTMLDivElement>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const viewports = [topViewportRef.current, bottomViewportRef.current].filter(
-      (el): el is HTMLDivElement => Boolean(el)
-    );
-    if (viewports.length === 0 || !('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
-        });
-      },
-      { threshold: 0.01 }
-    );
-
-    viewports.forEach((vp) => observer.observe(vp));
-    return () => observer.disconnect();
-  }, []);
+  const toggleItem = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section
@@ -90,75 +17,95 @@ export function FAQ() {
       aria-labelledby="faq-heading"
     >
       <div className="container">
-        <div className="faq-header">
-          <div className="faq-header__left">
-            <p className="faq-header__eyebrow">
-              <span className="faq-marquee__dot" aria-hidden="true" />
-              <span>Before you order</span>
-            </p>
+        <div className="faq-layout">
+          <div className="faq-intro">
             <h2 id="faq-heading">A few little questions.</h2>
-          </div>
-
-          <div className="faq-header__right">
-            <p className="faq-header__copy">
-              Everything you need to know before creating your mini.
+            <p className="faq-intro__copy">
+              Questions on timelines, photos, sizing, and shipping.
             </p>
-            <a
-              href={STUDIO_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link faq-header__contact"
-            >
-              <MessageCircle size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>Ask the studio on WhatsApp</span>
-              <span className="sr-only">(opens in new tab)</span>
-            </a>
+            <div className="faq-contact">
+              <p className="faq-contact__label">Still have a question?</p>
+              <a
+                href={STUDIO_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link faq-contact__link"
+              >
+                <MessageCircle
+                  size={16}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span>Ask the studio on WhatsApp</span>
+                <span className="sr-only">(opens in new tab)</span>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div
-        className="faq-marquee-stage"
-        role="region"
-        aria-label="Frequently asked questions"
-      >
-        {/* Row 1: scrolls left */}
-        <div
-          ref={topViewportRef}
-          className="faq-marquee__viewport is-offscreen"
-        >
-          <div className="faq-marquee__track faq-marquee__track--left">
-            {topRow.map((item, idx) => (
-              <FaqCard key={item.id} item={item} index={idx} />
-            ))}
-            {topRow.map((item, idx) => (
-              <FaqCard
-                key={`${item.id}-dup`}
-                item={item}
-                index={idx}
-                isDuplicate
-              />
-            ))}
-          </div>
-        </div>
+          <div className="faq-list">
+            {FAQ_ITEMS.map((item) => {
+              const isOpen = openId === item.id;
+              const panelId = `faq-panel-${item.id}`;
+              const btnId = `faq-btn-${item.id}`;
 
-        {/* Row 2: scrolls right */}
-        <div
-          ref={bottomViewportRef}
-          className="faq-marquee__viewport is-offscreen"
-        >
-          <div className="faq-marquee__track faq-marquee__track--right">
-            {bottomRow.map((item, idx) => (
-              <FaqCard key={item.id} item={item} index={idx + 4} />
-            ))}
-            {bottomRow.map((item, idx) => (
-              <FaqCard
-                key={`${item.id}-dup`}
-                item={item}
-                index={idx + 4}
-                isDuplicate
-              />
-            ))}
+              return (
+                <div
+                  key={item.id}
+                  className={`faq-item${isOpen ? ' is-open' : ''}`}
+                >
+                  <h3 className="faq-item__heading">
+                    <button
+                      id={btnId}
+                      type="button"
+                      className="faq-trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleItem(item.id)}
+                    >
+                      <span className="faq-trigger__question">
+                        {item.question}
+                      </span>
+                      <span className="faq-trigger__icon" aria-hidden="true">
+                        {isOpen ? (
+                          <Minus size={18} strokeWidth={1.75} />
+                        ) : (
+                          <Plus size={18} strokeWidth={1.75} />
+                        )}
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    aria-hidden={!isOpen}
+                    className={`faq-panel${isOpen ? ' faq-panel--open' : ''}`}
+                  >
+                    <div className="faq-panel__inner">
+                      <p className="faq-panel__answer">{item.answer}</p>
+                      {item.linkUrl && item.linkLabel && (
+                        <a
+                          href={item.linkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={isOpen ? undefined : -1}
+                          className="text-link faq-panel__link"
+                        >
+                          {item.linkLabel}
+                          <ExternalLink
+                            size={14}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">(opens in new tab)</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
